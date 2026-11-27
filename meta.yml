@@ -1,0 +1,67 @@
+# Single source of truth for metadata shared by GitHub and Hugging Face.
+# tools/build_hf.py renders the HF cards from it; tools/sync.sh pushes it to GitHub;
+# tools/check_sync.py verifies that GitHub, HF and this file agree.
+
+github:
+  repo: tomekceszke/traffic-light-detection
+  branch: master
+
+description: >-
+  Real-time traffic light colour detection for a fixed street camera: logistic regression
+  written from scratch in Octave/MATLAB, gradient descent by hand, no ML framework.
+
+license: mit
+
+# Used as GitHub topics and as Hugging Face tags (lowercase, hyphenated, max 20).
+tags:
+  - traffic-light-detection
+  - traffic-lights
+  - computer-vision
+  - image-classification
+  - logistic-regression
+  - gradient-descent
+  - from-scratch
+  - no-framework
+  - octave
+  - matlab
+  - educational
+  - machine-learning
+
+hf:
+  # false: tools/sync.sh only updates GitHub metadata; nothing is uploaded to Hugging Face.
+  # Set to true once Stage 1 has samples in data/, committed weights and a test metric.
+  publish: false
+
+model:
+  repo: tomekceszke/traffic-light-detection
+  pipeline_tag: image-classification
+  readme: README.md
+  # Copied byte for byte from this repo into the HF model repo, same paths.
+  # Stage 1: add the learned parameters (theta, mu, sigma) once their place in the repo is chosen.
+  files:
+    - LICENSE
+    - NOTICE.md
+    - src/check.m
+    - src/detect.m
+    - src/config/settings.m
+    - src/lib/features.m
+    - src/lib/log_reg.m
+    - doc/img/poc.gif
+    - doc/img/training_samples.jpg
+    - doc/img/min.jpg
+  # Rendered into model-index; must match the Results table in README.md.
+  # Stage 1, e.g.: {split: test, accuracy: 0.97, f1: 0.96}   (f1: positive class = green)
+  results: null
+
+dataset:
+  repo: tomekceszke/traffic-light-frames
+  readme: data/README.md
+  pretty_name: Traffic Light Frames
+  license: other
+  license_name: third-party-camera-frames
+  task_categories: [image-classification]
+  size_categories: [n<1K]
+  extra_tags: [traffic, street-camera]
+  # Copied byte for byte (repo path -> HF path). data/splits.csv is written by build_dataset.py.
+  files:
+    data/splits.csv: splits.csv
