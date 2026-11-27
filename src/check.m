@@ -10,7 +10,7 @@ clear ; close all;
 more off
 pkg load image;
 
-source('conf/settings.m');
+source('config/settings.m');
 source('lib/features.m');
 source('lib/log_reg.m');
 
